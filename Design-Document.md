@@ -41,10 +41,11 @@ Unique - Program is fully divided into functions.  The first function is conside
 
 *What semantic domains did you choose for your language? How did you decide on these?*
 
-
-The Program, Function, and Cmd types all have Env or Error as the semantic domain, which is a list of variables describing the state of the program.
+- Simperative uses an Env type to store semantic information, which can either hold a list of variables describing the state of the environment after execution or an error.  Running semantic functions on either the Program, Function, or Cmd types will return an Env.
 
 *Are there any unique/interesting aspects of your implementation you’d like to describe?*
+
+- All variables and functions in a Simperative program are considered to be global and public, so they are accessible from anywhere within the program.
 
 
 
