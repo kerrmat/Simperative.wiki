@@ -9,16 +9,16 @@ Language Name - Simperative
 
 Language Paradigm - Imperative
 
-Unique - Program is fully divided into functions.  The first function is considered “Main” and runs all commands and other functions.
+Unique - The Simperative programming language has a few unique features.  First, all programs are fully divided into functions, which are named lists of statements.  The first function is considered “Main” and is executed immediately upon loading a program; the other functions are considered helper functions, and they are loaded into the Env variable, where they can be called from anywhere in the program.  Second, rather than having a static list of parameter types for each function, when a function is called, parameters are passed in via the Env type, so any number of variables can be declared, and even functions can be defined.  Since the Simperative language has dynamic scope, these new functions and variables will be made visible anywhere in the program.
 
 
 ### Design
 
 *What features does your language include? Be clear about how you satisfied the constraints of the feature menu.*
 
-- 1 - Boolean Expression type and Integer Expression Type - Semantic Domain for Expressions is Boolean/Integer respectively.  Boolean Expressions can be Variable References, Boolean Literals, A comparison between two int expressions, a comparison between two string expressions, or logic performed on two boolean expressions.  Integer Expressions can be Variable References, Integer Literals, Arithmetic Operations of Int Expressions, and Negative Int Ecpressions.  
+- 1 - Basic data types and operations: Simperative includes the Boolean Expression type and Integer Expression Type, which have the Semantic Domain of Boolean/Integer respectively.  These types include boolean and integer literals, as well as some operations involving booleans, integers, and strings.  This includes a comparison between two int expressions, a comparison between two string expressions, logic performed on two boolean expressions, and arithmetic operations of integer expressions.
   - Level: Core 
-- 2 - If conditional statements are fully supported in Cmd type.  The If statement has 3 parameters, a boolean expression to determine which command to run, and two commands.
+- 2 - Conditionals: If conditional statements are fully supported by the Simperative language.  The CMD type contains the If constructor, which takes 3 parameters, a boolean expression to determine which command to run, and two commands.  If the boolean expression resolves to true, the first command is run, otherwise, the second command is run
   - Level: Core
 - 3 - While loops developed syntactically, but not semantically.  Given two parameters, a boolean expression, and a cmd to run while the boolean expression resolves to true.
   - Level: Core
