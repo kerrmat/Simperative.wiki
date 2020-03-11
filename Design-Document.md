@@ -47,5 +47,7 @@ Unique - Program is fully divided into functions.  The first function is conside
 
 - Simperative is a dynamically scoped language, which means that all variables and functions in a Simperative program are considered to be global and public, so they are accessible from anywhere within the program.  It also means that if an external variable is referenced, that variable will contain the last value during execution, not during compilation.  This choice was made for two reasons.  First, so that functions can be stored in the Env variable and accessed by any command anywhere within a program.  Second, so that functions can work with the primary Env variable, which is the Semantic Domain of the language, and the changes to the environment made in a function will affect the Environment outside the function.
 
+- Additionally, because parameters are passed to a function via the Env variable, this means that function definitions can also be passed as parameters to functions, in which case they will be introduced to the Full Scope of the Program, and will be accessible anywhere.  We have added restrictions, however, that a function must already be in the Env variable to be called, so it is not valid to declare a function in the parameters of its own reference, and attempting to do this will return an Error for referencing a function that does not exist.
+
 
 
