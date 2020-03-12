@@ -28,20 +28,20 @@ Unique - The Simperative programming language has a few unique features.  First,
   - Level: Core, because Functions are defined in a Haskell type, they are loaded into the environment by being placed in a Program or Env constructor, and they are called using the Exec form of the CMD type.
 
 #### Extra Features
-- 1 - Strings and operations - Simperative includes a string expression type that can hold String Literals and Variables, and supports concatenation of two strings.  Comparison of two strings for equality is supported in the boolean expression type.
+- 1 - Strings and operations - Simperative includes a string expression type that can hold String Literals and Variables, and supports concatenation of two strings.  A comparison of two strings for equality is supported in the boolean expression type.
   - Level: Core, because string expressions are defined in a Haskell type
 - 2 - Static Type System - Expressions are split into Boolean, Integer, and String expressions. We have built type checker functions as part of the compilation process to check all of the expressions for type errors before the program is executed.
-  - Level: Syntactic Sugar, because all of our type checking is done with haskell functions, and it is possible to build and run a program in Simperative without explicitly checking for type.
+  - Level: Syntactic Sugar, because all of our type checking is done with Haskell functions, and it is possible to build and run a program in Simperative without explicitly checking for type.
 
 *What are the safety properties of your language? If you implemented a static type system, describe it here. Otherwise, describe what kinds of errors can occur in your language and how you handle them.*
 
-- Simperative is a statically typed language.  This means that we have type checker functions that will ensure that all types in a program are valid, and that there will not be any type errors during execution.  Additionally, we have runtime checks in place for two other types of errors, referencing a variable that has not been defined and calling a function that has not been defined. The semantic domain (Env type) contains Error messages in it, and calling a variable that does not exist yet or running a function that does not exist yet will result in the Program returning a relevant error message depending on which error was encountered.
+- Simperative is a statically typed language.  This means that we have type checker functions that will ensure that all types in a program are valid and that there will not be any type errors during execution.  Additionally, we have runtime checks in place for two other types of errors, referencing a variable that has not been defined and calling a function that has not been defined. The semantic domain (Env type) contains Error messages in it, and calling a variable that does not exist yet or running a function that does not exist yet will result in the Program returning a relevant error message depending on which error was encountered.
 
 ## Implementation
 
 *What semantic domains did you choose for your language? How did you decide on these?*
 
-- Simperative uses an Env type as its semantic domain.  This type will holds an Error Message if the program encountered an error, or lists of all int variables, all bool variables, and all string variables if the program did not reach an error.  The Env variable also contains Function information so that is is accessible throughout the program, however the function list is not considered to be a part of the semantic domain, so at the end of a program when semantics are output to the console, the function list is omitted.  Running semantic functions on either the Program, Function, or Cmd types will return an Env.  Running semantic functions on IntExpr will result in the Maybe Int type, BoolExpr will result in Maybe Bool, and StrExpr will result in Maybe String
+- Simperative uses an Env type as its semantic domain.  This type will hold an Error Message (if the program encountered an error), or lists of all int variables, all bool variables, and all string variables if the program did not reach an error.  The Env variable also contains Function information so that is is accessible throughout the program. However, the function list is not considered to be a part of the semantic domain, so at the end of a program when semantics are output to the console, the function list is omitted.  Running semantic functions on either the Program, Function, or Cmd types will return an Env.  Running semantic functions on IntExpr will result in the Maybe Int type, BoolExpr will result in Maybe Bool, and StrExpr will result in Maybe String
 
 *Are there any unique/interesting aspects of your implementation you’d like to describe?*
 
